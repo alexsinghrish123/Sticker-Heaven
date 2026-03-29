@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Haven - Premium Stickers Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sticker-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .sticker-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .sticker-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .sticker-card:hover .sticker-image {
+            transform: scale(1.1);
+        }
+
+        .sticker-info {
+            padding: 1.5rem;
+        }
+
+        .sticker-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .sticker-price {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .cart {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-width: 250px;
+            display: none;
+        }
+
+        .cart h3 {
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            color: #ff6b6b;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .cart-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🛍️ Sticker Haven</div>
+            <ul class="nav-links">
+                <li><a href="#animals">Animals</a></li>
+                <li><a href="#food">Food</a></li>
+                <li><a href="#tech">Tech</a></li>
+                <li><a href="#nature">Nature</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Sticker Paradise</h1>
+            <p>Discover the ultimate collection of premium stickers for every vibe!</p>
+        </section>
+
+        <div class="categories" id="categories">
+            <div class="category" onclick="filterStickers('all')">
+                <div class="category-icon">🎨</div>
+                <h3>All Stickers</h3>
+            </div>
+            <div class="category" onclick="filterStickers('animals')">
+                <div class="category-icon">🐾</div>
+                <h3>Animals</h3>
+            </div>
+            <div class="category" onclick="filterStickers('food')">
+                <div class="category-icon">🍔</div>
+                <h3>Food</h3>
+            </div>
+            <div class="category" onclick="filterStickers('tech')">
+                <div class="category-icon">💻</div>
+                <h3>Tech</h3>
+            </div>
+            <div class="category" onclick="filterStickers('nature')">
+                <div class="category-icon">🌿</div>
+                <h3>Nature</h3>
+            </div>
+        </div>
+
+        <div class="sticker-grid" id="stickerGrid">
+            <!-- Stickers will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <button class="cart-toggle" onclick="toggleCart()">🛒<span id="cartCount">0</span></button>
+    
+    <div class="cart" id="cart">
+        <h3>🛒 Shopping Cart</h3>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">$0.00</div>
+        <button class="cart-btn" onclick="checkout()">Checkout</button>
+        <button class="cart-btn" onclick="clearCart()" style="background: #ff6b6b; margin-top: 0.5rem;">Clear Cart</button>
+    </div>
+
+    <script>
+        const stickers = [
+            { id: 1, name: "Cute Cat", price: 2.99, category: "animals", image: "🐱" },
+            { id: 2, name: "Happy Dog", price: 2.49, category: "animals", image: "🐶" },
+            { id: 3, name: "Panda Bear", price: 3.29, category: "animals", image: "🐼" },
+            { id: 4, name: "Pizza Slice", price: 1.99, category: "food", image: "🍕" },
+            { id: 5, name: "Burger King", price: 2.79, category: "food", image: "🍔" },
+            { id: 6, name: "Ice Cream", price: 1.89, category: "food", image: "🍦" },
+            { id: 7, name: "Laptop", price: 3.49, category: "tech", image: "💻" },
+            { id: 8, name: "Phone", price: 2.99, category: "tech", image: "📱" },
+            { id: 9, name: "Rocket", price: 4.99, category: "tech", image: "🚀" },
+            { id: 10, name: "Mountain", price: 2.69, category: "nature", image: "⛰️" },
+            { id: 11, name: "Sunflower", price: 1.79, category: "nature", image: "🌻" },
+            { id: 12, name: "Palm Tree", price: 2.19, category: "nature", image: "🌴" },
+            { id: 13, name: "Fox", price: 3.19, category: "animals", image: "🦊" },
+            { id: 14, name: "Taco", price: 2.29, category: "food", image: "🌮" },
+            { id: 15, name: "Game Controller", price: 3.79, category: "tech", image: "🎮" }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function renderStickers(filter = 'all') {
+            const grid = document.getElementById('stickerGrid');
+            const filteredStickers = filter === 'all' ? stickers : stickers.filter(s => s.category === filter);
+            
+            grid.innerHTML = filteredStickers.map(sticker => `
+                <div class="sticker-card">
+                    <div style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(45deg, #f0f0f0, #e0e0e0);">
+                        ${sticker.image}
+                    </div>
+                    <div class="sticker-info">
+                        <div class="sticker-name">${sticker.name}</div>
+                        <div class="sticker-price">$${sticker.price.toFixed(2)}</div>
+                        <button class="add-to-cart" onclick="addToCart(${sticker.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterStickers(category) {
+            currentFilter = category;
+            renderStickers(category);
+        }
+
+        function addToCart(id) {
+            const sticker = stickers.find(s => s.id === id);
+            const cartItem = cart.find(item => item.id === id);
+            
+            if (cartItem) {
+                cartItem.quantity += 1;
+            } else {
+                cart.push({ ...sticker, quantity: 1 });
+            }
+            
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            const cart = document.getElementById('cart');
+            cart.style.display = cart.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert(`Thank you for your purchase! Total: $${cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}`);
+            clearCart();
+        }
+
+        // Initialize
+        renderStickers();
+    </script>
+</body>
+</html>
